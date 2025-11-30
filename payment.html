@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-900 flex items-center justify-center min-h-screen">
+    <div class="bg-gray-100 p-8 rounded-xl shadow-lg w-96 text-center border border-gray-300 transform transition duration-300 hover:shadow-2xl">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Secure Payment</h2>
+        <select id="payment-method" class="w-full p-3 border border-gray-300 rounded-md mb-4" onchange="showPaymentFields()">
+            <option value="card">Card</option>
+            <option value="upi">UPI</option>
+            <option value="wallet">Inbuilt Wallet</option>
+        </select>
+
+        <div id="card-fields">
+            <input type="text" class="w-full p-3 border border-gray-300 rounded-md mb-2" placeholder="Card Number">
+            <input type="text" class="w-full p-3 border border-gray-300 rounded-md mb-2" placeholder="Name on Card">
+            <input type="text" class="w-full p-3 border border-gray-300 rounded-md mb-2" placeholder="Expiry Date (MM/YY)">
+            <input type="password" class="w-full p-3 border border-gray-300 rounded-md mb-4" placeholder="CVV">
+        </div>
+
+        <div id="upi-fields" class="hidden">
+            <input type="text" class="w-full p-3 border border-gray-300 rounded-md mb-4" placeholder="UPI ID">
+        </div>
+
+        <div id="wallet-fields" class="hidden">
+            <input type="text" class="w-full p-3 border border-gray-300 rounded-md mb-4" placeholder="Amount to be Paid" disabled value="₹500">
+        </div>
+
+        <button onclick="processPayment()" class="w-full bg-blue-600 text-white font-semibold p-3 rounded-md shadow-md hover:bg-blue-700 transition duration-300">Proceed to Pay</button>
+        
+        <button onclick="window.history.back()" class="mt-4 w-full bg-gray-300 text-gray-700 font-semibold p-3 rounded-md shadow-md hover:bg-gray-400 transition duration-300">Back</button>
+    </div>
+
+    <script>
+        function showPaymentFields() {
+            document.getElementById('card-fields').classList.add('hidden');
+            document.getElementById('upi-fields').classList.add('hidden');
+            document.getElementById('wallet-fields').classList.add('hidden');
+
+            let selectedMethod = document.getElementById('payment-method').value;
+            document.getElementById(selectedMethod + '-fields').classList.remove('hidden');
+        }
+
+        function processPayment() {
+            setTimeout(() => {
+                const params = new URLSearchParams(window.location.search);
+                const bus = params.get("bus") || "Unknown Bus";
+                const amount = params.get("amount") || "Unknown Amount";
+                window.location.href = `qr.html?bus=${bus}&amount=${amount}`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
